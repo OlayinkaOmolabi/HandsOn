@@ -1,0 +1,61 @@
+#!/bin/bash
+
+################################################################################
+# Script Name: mini_calculator.sh
+# Description: This script demonstrates calaculator behvior where the user inputs some values and perform basic Arithmetric operator on them.
+# Author: Olayinka Omolabi
+# Date: 2026-02-10
+# Version: 1.0
+################################################################################
+
+# Exit on error (stop if any command fails)
+set -e
+
+# Exit on undefined variable
+set -u
+
+# Global variables (UPPERCASE by convention)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOG_FILE="/var/log/myscript.log"
+VERSION="1.0"
+
+# Simple variables (no spaces around =)
+NUM1=$NUM1
+NUM2=$NUM2
+OPERATOR=$OPERATOR
+
+# Constants (readonly)
+readonly MAX_RETRIES=3
+readonly TIMEOUT=30
+
+# Functions (define before using)
+main() {
+    echo "Starting script..."
+    # Your main code here
+    # Input with prompt (better)
+read -p "Enter your first number: " NUM1
+read -p "Enter your second number: " NUM2
+read -p "Enter your operation: " OPERATOR
+echo "You want to calaculate the $OPEARTOR of $NUM1 and $NUM2 !"
+
+if ["$OPERATOR == "SUM" ]; then
+    SUM=$((NUM1 + NUM2))
+
+    echo "Continuing..."
+elseif ["$OPERATOR == "DIFF" ]; then
+     DIFF=$((NUM1 - NUM2))
+elseif ["$OPERATOR == "multiply" ]; then
+     PRODUCT=$((NUM1 * NUM2))
+elseif ["$OPERATOR == "DIVIDE" ]; then
+     QUOTIENT=$((NUM1 / NUM2))
+    echo "Cancelled"
+fi
+
+    echo "Script completed successfully"
+}
+
+# Run main function
+main "$@"
+
+# Exit with success
+exit 0
